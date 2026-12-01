@@ -11,6 +11,7 @@ public class PlayerInputReader : MonoBehaviour, IPlayerCommandSource
     [SerializeField] InputActionReference moveAction;
     [SerializeField] InputActionReference sprintAction;
     [SerializeField] InputActionReference jumpAction;
+    [SerializeField] InputActionReference crouchAction;
     [SerializeField] InputActionReference interactAction;
 
     [Tooltip("Camera used to make movement camera-relative. Empty = use the Main Camera.")]
@@ -24,6 +25,7 @@ public class PlayerInputReader : MonoBehaviour, IPlayerCommandSource
         moveAction.action.Enable();
         sprintAction.action.Enable();
         jumpAction.action.Enable();
+        crouchAction.action.Enable();
         interactAction.action.Enable();
     }
 
@@ -41,6 +43,7 @@ public class PlayerInputReader : MonoBehaviour, IPlayerCommandSource
             LookYaw         = cameraTransform != null ? cameraTransform.eulerAngles.y : transform.eulerAngles.y,
             LookPitch       = cameraTransform != null ? SignedAngle(cameraTransform.eulerAngles.x) : 0f,
             SprintHeld      = sprintAction.action.IsPressed(),
+            CrouchHeld      = crouchAction.action.IsPressed(),
             JumpPressed     = jumpAction.action.WasPressedThisFrame(),
             InteractPressed = interactAction.action.WasPressedThisFrame(),
         };

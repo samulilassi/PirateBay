@@ -16,10 +16,10 @@ public class PlayerCameraSettings : ScriptableObject
 
     [Header("Looking up and down (degrees)")]
     [Tooltip("How far you can look UP. Negative, because in Unity a negative tilt points the camera up.")]
-    public float minPitch = -80f;
+    public float minPitch = -89f;
 
     [Tooltip("How far you can look DOWN.")]
-    public float maxPitch = 80f;
+    public float maxPitch = 89f;
 
     [Header("Lens")]
     [Tooltip("Vertical field of view in degrees. Bigger = wider view.")]

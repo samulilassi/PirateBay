@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe1a19b42b9f86842a44b6a7e3228433, type: 3}
+  m_Name: DrunkSettings
+  m_EditorClassIdentifier: Assembly-CSharp::DrunkSettings
+  soberPerSecond: 0.02
+  staggerSpeed: 1.6
+  staggerFrequency: 0.35
+  maxRoll: 8
+  maxYawSway: 5
+  maxPitchSway: 3
+  swayFrequency: 0.25

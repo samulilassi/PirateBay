@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c7d0ffca9781e141ae4b02961be447f, type: 3}
   m_Name: InteractionSettings
   m_EditorClassIdentifier: Assembly-CSharp::InteractionSettings
-  interactRange: 2
+  interactRange: 2.5

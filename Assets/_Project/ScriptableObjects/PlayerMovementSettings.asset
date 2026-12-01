@@ -17,7 +17,7 @@ MonoBehaviour:
   acceleration: 30
   turnSpeed: 720
   jumpHeight: 1.2
-  gravity: 20
+  gravity: 28
   groundedStickVelocity: -2
   inputDeadZone: 0.01
   characterHeight: 1.8

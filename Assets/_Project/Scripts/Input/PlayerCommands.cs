@@ -18,6 +18,7 @@ public struct PlayerCommands
     public float LookPitch; // up/down: negative = looking up, positive = looking down
 
     public bool SprintHeld;
+    public bool CrouchHeld;
     public bool JumpPressed;     // true only on the frame the button went down
     public bool InteractPressed; // true only on the frame the button went down
 }

@@ -14,6 +14,9 @@ public class CameraLookInput : MonoBehaviour
 
     [SerializeField] CinemachineCamera cinemachineCamera;
 
+    [Tooltip("The player's PlatformRider. When the boat turns, the view turns with it.")]
+    [SerializeField] PlatformRider platformRider;
+
     const float FullCircle = 360f;
     const float HalfCircle = 180f;
 
@@ -32,7 +35,11 @@ public class CameraLookInput : MonoBehaviour
 
     void Update()
     {
-        // Don't turn the view while the mouse is free (after pressing Esc).
+        // Turn with the boat we're standing on, so the bow stays in front of you while sailing.
+        if (platformRider != null)
+            panTilt.PanAxis.Value = WrapAngle(panTilt.PanAxis.Value + platformRider.CarriedYaw);
+
+        // Don't turn the view with the mouse while it's free (after pressing Esc).
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
@@ -47,12 +54,17 @@ public class CameraLookInput : MonoBehaviour
         if (settings.invertY)
             degrees.y = -degrees.y;
 
-        // Left/right: wrap around so the angle stays between -180 and 180.
-        float pan = panTilt.PanAxis.Value + degrees.x;
-        panTilt.PanAxis.Value = Mathf.Repeat(pan + HalfCircle, FullCircle) - HalfCircle;
+        // Left/right.
+        panTilt.PanAxis.Value = WrapAngle(panTilt.PanAxis.Value + degrees.x);
 
         // Up/down: mouse up = look up = smaller tilt.
         float tilt = panTilt.TiltAxis.Value - degrees.y;
         panTilt.TiltAxis.Value = Mathf.Clamp(tilt, settings.minPitch, settings.maxPitch);
+    }
+
+    // Keep an angle between -180 and 180.
+    static float WrapAngle(float angle)
+    {
+        return Mathf.Repeat(angle + HalfCircle, FullCircle) - HalfCircle;
     }
 }

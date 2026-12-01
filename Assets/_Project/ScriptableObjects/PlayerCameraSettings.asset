@@ -16,8 +16,8 @@ MonoBehaviour:
   stickSpeed: 180
   invertY: 0
   distance: 6
-  minPitch: -10
-  maxPitch: 70
+  minPitch: -89
+  maxPitch: 89
   startPitch: 15
   targetHeight: 1.6
   followDamping: 0.1
