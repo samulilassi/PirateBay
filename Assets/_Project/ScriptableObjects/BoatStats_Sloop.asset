@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3701eb307b94eca4b8af7f3e340b854a, type: 3}
+  m_Name: BoatStats_Sloop
+  m_EditorClassIdentifier: Assembly-CSharp::BoatStats
+  displayName: Sloop
+  maxForwardSpeed: 8
+  maxReverseSpeed: 2
+  acceleration: 2
+  deceleration: 1
+  turnRate: 25
+  minTurnFactor: 0.2
+  waterlineOffset: 0.3
